@@ -17,8 +17,11 @@ export function planText(ctx, card) {
   const hasHead = head.lines.length > 0, hasBody = body.lines.length > 0;
   const rules = hasHead && (hasBody || sigLines.length) ? rule + gap : 0;
   const sigH = sigLines.length * 56;
-  const total = head.height + rules + body.height + (sigH ? (hasBody ? gap : 0) + sigH : 0);
-  return { head, body, sigLines, gap, rule, total, top: SAFE.y + Math.max(0, (SAFE.h - total) / 2) };
+  const mainH = head.height + rules + body.height;
+  const total = mainH + (sigH ? (hasBody ? gap : 0) + sigH : 0);
+  // The To / From signature sits at the bottom of the safe area; headline and message are centred in the space above it.
+  const avail = SAFE.h - (sigH ? sigH + gap : 0);
+  return { head, body, sigLines, gap, rule, total, top: SAFE.y + Math.max(0, (avail - mainH) / 2), sigTop: SAFE.y + SAFE.h - sigH };
 }
 
 export function renderCard(canvas, card, { scale = 1, textOn = true } = {}) {
@@ -47,8 +50,9 @@ export function renderCard(canvas, card, { scale = 1, textOn = true } = {}) {
   if (plan.body.lines.length) {
     ctx.font = fontString(card.type, "body", plan.body.size); ctx.fillStyle = tpl.palette.text;
     plan.body.lines.forEach((l, i) => ctx.fillText(l, cx, y + (i + 0.5) * plan.body.size * 1.35));
-    y += plan.body.height + plan.gap;
+    y += plan.body.height;
   }
+  y = plan.sigTop;
   plan.sigLines.forEach((s, i) => {
     ctx.font = fontString(card.type, "body", s.size); ctx.fillStyle = tpl.palette.soft;
     const maxW = SAFE.w; let text = s.text; // very long names: shrink the signature to fit
