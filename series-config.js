@@ -119,7 +119,7 @@ const config = {
       "effort": "M",
       "skin": "warm",
       "accent": "#B02A52",
-      "appUrl": "",
+      "appUrl": "https://gift-08-card-studio.vercel.app/",
       "postUrl": ""
     },
     {
