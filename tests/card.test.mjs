@@ -56,11 +56,11 @@ test("every template text colour has at least 4.5:1 against every background col
   }
 });
 
-test("four templates with unique ids, names and seeds; three type styles with a {s} size slot", () => {
-  assert.equal(TEMPLATES.length, 4);
-  assert.equal(new Set(TEMPLATE_IDS).size, 4);
-  assert.equal(new Set(TEMPLATES.map((t) => t.name)).size, 4);
-  assert.equal(new Set(TEMPLATES.map((t) => t.seed)).size, 4);
+test("eight templates with unique ids, names and seeds; three type styles with a {s} size slot", () => {
+  assert.equal(TEMPLATES.length, 8);
+  assert.equal(new Set(TEMPLATE_IDS).size, 8);
+  assert.equal(new Set(TEMPLATES.map((t) => t.name)).size, 8);
+  assert.equal(new Set(TEMPLATES.map((t) => t.seed)).size, 8);
   assert.deepEqual(TYPE_IDS, ["serif", "sans", "italic"]);
   for (const id of TYPE_IDS) assert.match(fontString(id, "head", 40.4), /40px/);
   assert.ok(Object.values(TYPES).every((t) => t.head.includes("{s}") && t.body.includes("{s}")));
@@ -93,7 +93,7 @@ test("cleanCard enforces limits, strips control characters from one-line fields 
 test("defaults and presets obey the limits and use only neutral wording", () => {
   assert.ok(DEFAULT_CARD.headline.length <= LIMITS.headline && DEFAULT_CARD.message.length <= LIMITS.message);
   assert.ok(HEADLINE_PRESETS.length >= 5 && HEADLINE_PRESETS.every((h) => h.length <= LIMITS.headline));
-  assert.ok(!/christmas|hanukkah|diwali|easter/i.test(HEADLINE_PRESETS.join(" ")));
+  assert.ok(!/christmas|hanukkah|diwali|kwanzaa|easter/i.test(HEADLINE_PRESETS.join(" "))); // generic chips stay neutral; holiday headlines belong to their design
 });
 
 test("seeded random is repeatable, different per seed and inside [0, 1)", () => {
@@ -124,4 +124,9 @@ test("the app source has no network calls, no remote fonts and no innerHTML on u
     assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|@font-face|https?:\/\/(?!www\.w3\.org)/.test(src.replace(/\/\/.*$/gm, "")), `${f} makes a network request or loads a remote font`);
     assert.ok(!/innerHTML\s*=/.test(src), `${f} uses innerHTML`);
   }
+});
+
+test("designs that suggest a headline keep it within the headline limit", () => {
+  for (const t of TEMPLATES) if (t.headline) assert.ok(t.headline.length <= LIMITS.headline, t.id);
+  assert.deepEqual(TEMPLATES.filter((t) => t.headline).map((t) => t.id), ["hanukkah", "fireworks", "kwanzaa", "diwali"]);
 });

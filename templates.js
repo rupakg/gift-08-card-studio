@@ -118,12 +118,125 @@ function drawEvergreen(ctx, W, H) {
   inset(ctx, W, H, 34, "#E3BE6E", 3, 0.9); inset(ctx, W, H, 48, "#E3BE6E", 1.5, 0.55);
 }
 
+// ---- Hanukkah Lights: night blue, a stylised nine-light menorah along the bottom, six-pointed stars up top ----
+function star6(ctx, x, y, r, color, width, alpha = 1) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = "round";
+  [-Math.PI / 2, Math.PI / 2].forEach((a0) => { ctx.beginPath(); for (let i = 0; i < 3; i++) { const a = a0 + (i * TAU) / 3; i ? ctx.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)) : ctx.moveTo(x + r * Math.cos(a), y + r * Math.sin(a)); } ctx.closePath(); ctx.stroke(); });
+  ctx.restore();
+}
+function flame(ctx, x, baseY, h, glow) {
+  const g = ctx.createRadialGradient(x, baseY - h * 0.5, 2, x, baseY - h * 0.5, h * 1.9); g.addColorStop(0, glow); g.addColorStop(1, glow.replace(/[\d.]+\)$/, "0)")); // fade to the same colour, not black, so it stays clean on light paper
+  ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, baseY - h * 0.5, h * 1.9, 0, TAU); ctx.fill(); ctx.restore();
+  ctx.fillStyle = "#FFB84D"; ctx.beginPath(); ctx.moveTo(x, baseY - h); ctx.quadraticCurveTo(x + h * 0.42, baseY - h * 0.3, x, baseY); ctx.quadraticCurveTo(x - h * 0.42, baseY - h * 0.3, x, baseY - h); ctx.fill();
+  ctx.fillStyle = "#FFE9A8"; ctx.beginPath(); ctx.moveTo(x, baseY - h * 0.62); ctx.quadraticCurveTo(x + h * 0.18, baseY - h * 0.22, x, baseY - h * 0.04); ctx.quadraticCurveTo(x - h * 0.18, baseY - h * 0.22, x, baseY - h * 0.62); ctx.fill();
+}
+function drawHanukkah(ctx, W, H, rand) {
+  vgrad(ctx, W, H, [[0, "#0F2457"], [1, "#1B3A8C"]]);
+  for (let i = 0; i < 60; i++) { const x = rand() * W, y = rand() * H; if (x > SAFE.x - 20 && x < SAFE.x + SAFE.w + 20 && y > SAFE.y && y < SAFE.y + SAFE.h) continue; dot(ctx, x, y, 1.5 + rand() * 2.2, "#E6EEFF", 0.3 + rand() * 0.5); }
+  star6(ctx, 540, 130, 56, "#E3BE6E", 4); star6(ctx, 190, 150, 30, "#E3BE6E", 3, 0.8); star6(ctx, 890, 150, 30, "#E3BE6E", 3, 0.8);
+  sparkle(ctx, 330, 100, 14, "#E6EEFF", 0.9); sparkle(ctx, 750, 100, 14, "#E6EEFF", 0.9); sparkle(ctx, 80, 560, 14, "#E6EEFF", 0.7); sparkle(ctx, 1000, 640, 14, "#E6EEFF", 0.7);
+  // Menorah: a gold bar on a stem and foot, eight candles at one height and a taller centre candle (the helper light).
+  const gold = "#E3BE6E", cupY = 1262, step = 62;
+  ctx.fillStyle = gold; ctx.beginPath(); ctx.roundRect(540 - 4 * step - 30, cupY, 8 * step + 60, 16, 8); ctx.fill();
+  ctx.fillRect(540 - 9, cupY + 16, 18, 44); ctx.beginPath(); ctx.ellipse(540, cupY + 66, 90, 14, 0, 0, TAU); ctx.fill();
+  for (let i = 0; i < 9; i++) {
+    const x = 540 + (i - 4) * step, tall = i === 4, base = tall ? cupY - 36 : cupY, ch = 62;
+    if (tall) ctx.fillRect(x - 5, base, 10, 36);
+    ctx.fillStyle = gold; ctx.beginPath(); ctx.moveTo(x - 17, base); ctx.lineTo(x + 17, base); ctx.lineTo(x + 11, base - 9); ctx.lineTo(x - 11, base - 9); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = i % 2 ? "#FFFFFF" : "#BCD0F2"; ctx.fillRect(x - 10, base - 9 - ch, 20, ch);
+    flame(ctx, x, base - 9 - ch - 4, 38, "rgba(255,184,77,0.9)");
+  }
+  inset(ctx, W, H, 36, "#E3BE6E", 2, 0.65);
+}
+
+// ---- New Year Fireworks: near-black sky, a few simple bursts in the top and bottom bands ----
+function burst(ctx, cx, cy, r, color, rand) {
+  const n = 16; ctx.save(); ctx.lineCap = "round";
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU, long = i % 2 === 0, r0 = r * 0.28, r1 = r * (long ? 1 : 0.7);
+    ctx.globalAlpha = 0.9; ctx.strokeStyle = color; ctx.lineWidth = long ? 5 : 3.5; ctx.beginPath(); ctx.moveTo(cx + r0 * Math.cos(a), cy + r0 * Math.sin(a)); ctx.lineTo(cx + r1 * Math.cos(a), cy + r1 * Math.sin(a)); ctx.stroke();
+    dot(ctx, cx + (r1 + 14) * Math.cos(a), cy + (r1 + 14) * Math.sin(a), long ? 6 : 4, color, 0.95);
+  }
+  dot(ctx, cx, cy, 8, "#FFFFFF", 0.95); ctx.restore();
+}
+function drawFireworks(ctx, W, H, rand) {
+  vgrad(ctx, W, H, [[0, "#06070F"], [1, "#141233"]]);
+  const cols = ["#F2C879", "#F28BB0", "#7FD1E8", "#FFFFFF"];
+  burst(ctx, 190, 120, 78, cols[0], rand); burst(ctx, 540, 100, 52, cols[2], rand); burst(ctx, 890, 125, 84, cols[1], rand);
+  burst(ctx, 170, 1230, 86, cols[2], rand); burst(ctx, 540, 1255, 46, cols[1], rand); burst(ctx, 905, 1225, 92, cols[0], rand);
+  for (let i = 0; i < 70; i++) { // confetti and tiny stars, kept out of the text area
+    const x = rand() * W, y = rand() * H; if (x > SAFE.x - 20 && x < SAFE.x + SAFE.w + 20 && y > SAFE.y && y < SAFE.y + SAFE.h) continue;
+    dot(ctx, x, y, 1.5 + rand() * 3, cols[i % 4], 0.3 + rand() * 0.5);
+  }
+  [[70, 620, 12], [1010, 520, 14], [60, 900, 10], [1020, 860, 12]].forEach(([x, y, r]) => sparkle(ctx, x, y, r, "#F2C879", 0.85));
+  inset(ctx, W, H, 36, "#F2C879", 2, 0.6);
+}
+
+// ---- Kwanzaa Candles: cream paper, a kinara with three red, one black and three green candles, woven-pattern band ----
+function drawKwanzaa(ctx, W, H) {
+  ctx.fillStyle = "#FAF0DC"; ctx.fillRect(0, 0, W, H);
+  const red = "#B3202C", black = "#1B1B1B", green = "#1F7A3E", gold = "#D9A441";
+  // Woven band: small diamonds in the three colours along the top.
+  [[64, 0]].forEach(([y, k]) => {
+    for (let i = 0; i < 17; i++) {
+      const x = 60 + i * 60, c = [red, black, green][(i + k) % 3];
+      ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x, y - 20); ctx.lineTo(x + 20, y); ctx.lineTo(x, y + 20); ctx.lineTo(x - 20, y); ctx.closePath(); ctx.fill();
+      if (i < 16) dot(ctx, x + 30, y, 5, gold);
+    }
+  });
+  sparkle(ctx, 190, 170, 16, gold); sparkle(ctx, 890, 170, 16, gold);
+  // Kinara: wooden bar, stem and foot; seven candles.
+  const wood = "#7A4B2A", cupY = 1238, step = 74;
+  ctx.fillStyle = wood; ctx.beginPath(); ctx.roundRect(540 - 3 * step - 40, cupY, 6 * step + 80, 16, 8); ctx.fill();
+  ctx.fillRect(540 - 10, cupY + 16, 20, 30); ctx.beginPath(); ctx.roundRect(540 - 90, cupY + 44, 180, 14, 7); ctx.fill();
+  const colors = [red, red, red, black, green, green, green];
+  colors.forEach((c, i) => {
+    const x = 540 + (i - 3) * step, ch = 76, base = cupY;
+    ctx.fillStyle = wood; ctx.beginPath(); ctx.moveTo(x - 17, base); ctx.lineTo(x + 17, base); ctx.lineTo(x + 11, base - 9); ctx.lineTo(x - 11, base - 9); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = c; ctx.fillRect(x - 10, base - 9 - ch, 20, ch);
+    flame(ctx, x, base - 9 - ch - 4, 36, "rgba(255,170,60,0.8)");
+  });
+  inset(ctx, W, H, 34, "#2B2320", 3, 0.85);
+}
+
+// ---- Diwali Diyas: deep violet, a row of oil lamps along the bottom, rangoli flowers and a marigold garland ----
+function rangoli(ctx, cx, cy, r, c1, c2) {
+  ctx.save(); ctx.strokeStyle = c1; ctx.lineWidth = 3;
+  for (let i = 0; i < 12; i++) { ctx.save(); ctx.translate(cx, cy); ctx.rotate((i / 12) * TAU); ctx.fillStyle = i % 2 ? c1 : c2; ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.ellipse(0, -r * 0.62, r * 0.14, r * 0.34, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+  ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
+  for (let i = 0; i < 24; i++) dot(ctx, cx + (r + 12) * Math.cos((i / 24) * TAU), cy + (r + 12) * Math.sin((i / 24) * TAU), 3, c1, 0.9);
+  dot(ctx, cx, cy, r * 0.16, "#FFF3DC"); ctx.restore();
+}
+function diya(ctx, x, y, w) {
+  ctx.fillStyle = "#C8742E"; ctx.beginPath(); ctx.moveTo(x - w / 2, y); ctx.quadraticCurveTo(x - w / 2, y + w * 0.42, x, y + w * 0.42); ctx.quadraticCurveTo(x + w / 2, y + w * 0.42, x + w / 2, y); ctx.quadraticCurveTo(x, y + w * 0.12, x - w / 2, y); ctx.fill();
+  ctx.strokeStyle = "#F5C26B"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x - w * 0.4, y + w * 0.1); ctx.quadraticCurveTo(x, y + w * 0.34, x + w * 0.4, y + w * 0.1); ctx.stroke();
+  [-0.2, 0, 0.2].forEach((k) => dot(ctx, x + k * w, y + w * 0.24, 4, "#F5C26B"));
+  flame(ctx, x, y - 4, 54, "rgba(255,170,60,0.9)");
+}
+function drawDiwali(ctx, W, H, rand) {
+  vgrad(ctx, W, H, [[0, "#26104F"], [1, "#431B73"]]);
+  for (let i = 0; i < 40; i++) { const x = rand() * W, y = rand() * H; if (x > SAFE.x - 20 && x < SAFE.x + SAFE.w + 20 && y > SAFE.y && y < SAFE.y + SAFE.h) continue; sparkle(ctx, x, y, 4 + rand() * 6, "#FFE2A0", 0.3 + rand() * 0.5); }
+  // Marigold garland across the top.
+  ctx.strokeStyle = "rgba(255,226,160,0.5)"; ctx.lineWidth = 3; ctx.beginPath();
+  for (let i = 0; i <= 40; i++) { const p = swag(-20, 1100, 30, 50, i / 40); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); } ctx.stroke();
+  for (let i = 1; i < 14; i++) { const p = swag(-20, 1100, 30, 50, i / 14); [0, 1, 2, 3, 4, 5].forEach((k) => dot(ctx, p.x + 11 * Math.cos((k / 6) * TAU), p.y + 24 + 11 * Math.sin((k / 6) * TAU), 9, i % 2 ? "#F5A623" : "#F28B2E")); dot(ctx, p.x, p.y + 24, 7, "#FFD27A"); }
+  rangoli(ctx, 150, 170, 62, "#F5A623", "#F28BB0"); rangoli(ctx, 930, 170, 62, "#F5A623", "#7FD1C7");
+  // A row of diyas on the ground band.
+  ctx.fillStyle = "#1A0A38"; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, 1250); ctx.quadraticCurveTo(540, 1215, W, 1250); ctx.lineTo(W, H); ctx.fill();
+  [150, 345, 540, 735, 930].forEach((x, i) => diya(ctx, x, 1232 + (i % 2) * 14, 118));
+  inset(ctx, W, H, 36, "#F5C26B", 2, 0.65);
+}
+
 // text: headline and message colour, soft: signature colour, accent: divider; bg: every colour behind text (for contrast checks).
 export const TEMPLATES = [
   { id: "starlight", name: "Starlight", note: "Night sky and string lights", seed: 11, draw: drawStarlight, palette: { text: "#FBF3E4", soft: "#E8DCC4", accent: "#F2C879", bg: ["#12213F", "#27336A"] } },
   { id: "garland", name: "Paper Garland", note: "Cream paper and bunting", seed: 23, draw: drawGarland, palette: { text: "#2B2320", soft: "#5A4B42", accent: "#B02A52", bg: ["#FBF1E1"] } },
   { id: "lanterns", name: "Lanterns", note: "Glowing lanterns at dusk", seed: 37, draw: drawLanterns, palette: { text: "#FFF4E0", soft: "#F1DDB8", accent: "#E3BE6E", bg: ["#3B1330", "#5B2142"] } },
   { id: "evergreen", name: "Evergreen", note: "Sprigs and berries", seed: 41, draw: drawEvergreen, palette: { text: "#F6F1E4", soft: "#DCE7D6", accent: "#E3BE6E", bg: ["#16392B", "#1F4D3A"] } },
+  { id: "hanukkah", headline: "Happy Hanukkah", name: "Hanukkah Lights", note: "Menorah and stars", seed: 53, draw: drawHanukkah, palette: { text: "#F4F8FF", soft: "#D5E1F7", accent: "#E3BE6E", bg: ["#0F2457", "#1B3A8C"] } },
+  { id: "fireworks", headline: "Cheers to a New Year", name: "New Year Fireworks", note: "Bursts in a midnight sky", seed: 59, draw: drawFireworks, palette: { text: "#FFF6E5", soft: "#E3DCEE", accent: "#F2C879", bg: ["#06070F", "#141233"] } },
+  { id: "kwanzaa", headline: "Joyous Kwanzaa", name: "Kwanzaa Candles", note: "Kinara and woven band", seed: 61, draw: drawKwanzaa, palette: { text: "#2B2320", soft: "#5A4B42", accent: "#1F7A3E", bg: ["#FAF0DC"] } },
+  { id: "diwali", headline: "Happy Diwali", name: "Diwali Diyas", note: "Oil lamps and rangoli", seed: 67, draw: drawDiwali, palette: { text: "#FFF3DC", soft: "#F1D9B0", accent: "#F5A623", bg: ["#26104F", "#431B73"] } },
 ];
 export const TEMPLATE_IDS = TEMPLATES.map((t) => t.id);
 export const getTemplate = (id) => TEMPLATES.find((t) => t.id === id) || TEMPLATES[0];

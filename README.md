@@ -2,7 +2,7 @@
 
 ![Card Studio preview](og/og.png)
 
-Pick one of four original designs, write a headline, a message and an optional To and From, then save the card as a 1080 x 1350 PNG or print it on one A4 or Letter page. Free, MIT licensed, provided as-is.
+Pick one of eight original designs, write a headline, a message and an optional To and From, then save the card as a 1080 x 1350 PNG or print it on one A4 or Letter page. Free, MIT licensed, provided as-is.
 
 Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
 
@@ -57,7 +57,7 @@ Also try Android Chrome and one desktop browser.
 
 ## Attributions
 
-- All artwork (the four card designs, hero sparkles, favicon, OG image) is original, drawn in code for this project and released under the MIT license with the app.
+- All artwork (the eight card designs: Starlight, Paper Garland, Lanterns, Evergreen, Hanukkah Lights, New Year Fireworks, Kwanzaa Candles and Diwali Diyas, hero sparkles, favicon, OG image) is original, drawn in code for this project and released under the MIT license with the app.
 - Fonts: none bundled. The card and the page use fonts already on your device (system and common serif stacks such as Iowan Old Style, Palatino, Georgia, system-ui). The look varies a little by device.
 - No third-party code, images, icons, characters, brands or music. Designs are neutral and multi-holiday on purpose.
 

@@ -1,6 +1,6 @@
 // Optional local browser check (not run in CI): drives headless Chrome over the DevTools protocol.
 // Usage: node --experimental-websocket scripts/browser-check.mjs [outDir]
-// Checks layout at 320/375/414/768/1100, footer/badge/hub link, 4 templates drawn, text fit on worst-case input, PNG download (real file),
+// Checks layout at 320/375/414/768/1100, footer/badge/hub link, 8 templates drawn, text fit on worst-case input, PNG download (real file),
 // share-sheet path (stubbed), press-and-hold image, print to PDF on A4 and Letter (1 page), keyboard, XSS text, reduced motion and same-origin requests.
 // Screenshots and the downloaded PNG/PDFs go to outDir.
 import http from "node:http";
@@ -70,19 +70,23 @@ check(await ev(`!!document.querySelector(".site-footer a[href*='opensource.org']
 check(await ev(`[...document.querySelectorAll(".site-footer a")].every(a => a.target === "_blank" && a.rel.includes("noopener"))`), "footer links open in a new tab with noopener");
 check(await ev(`document.title.includes("Card Studio") && document.getElementById("app-title").textContent === "Card Studio"`), "title");
 check(await ev(`[...document.querySelectorAll("input, textarea")].filter(e => e.offsetParent || e.classList.contains("sr-only")).every(e => (e.labels && e.labels.length) || e.getAttribute("aria-label"))`), "every input has a label");
-check(await ev(`document.querySelectorAll("#tpl-grid input").length === 4 && document.querySelectorAll("#type-seg input").length === 3 && document.querySelectorAll(".chip").length >= 5`), "4 designs, 3 type styles, headline chips");
+check(await ev(`document.querySelectorAll("#tpl-grid input").length === 8 && document.querySelectorAll("#type-seg input").length === 3 && document.querySelectorAll(".chip").length >= 5`), "8 designs, 3 type styles, headline chips");
 const c0 = await ev(`(() => { const c = document.getElementById("card-canvas"); return [c.width, c.height]; })()`);
 check(c0[0] === 1080 && c0[1] === 1350, "canvas is 1080 x 1350");
 
 // Each template draws something different and the text is drawn on top of it.
 const sums = [];
-for (const id of ["starlight", "garland", "lanterns", "evergreen"]) {
+for (const id of ["starlight", "garland", "lanterns", "evergreen", "hanukkah", "fireworks", "kwanzaa", "diwali"]) {
   await ev(`document.querySelector('input[name="template"][value="${id}"]').click()`); await settle();
   const sum = await ev(`document.getElementById("card-canvas").toDataURL().length`); sums.push(sum);
   const ink = await ev(INK); check(ink > 200, `${id}: text drawn in the safe area (${ink} ink samples)`);
+  const artInk = await ev(`(async () => { const { renderCard } = await import("./render.js"); const c = document.createElement("canvas"); renderCard(c, { template: "${id}", type: "serif" }, { textOn: false }); const d = c.getContext("2d").getImageData(130, 250, 820, 850).data; const bg = [d[0], d[1], d[2]]; let n = 0; for (let i = 0; i < d.length; i += 16) if (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 120) n++; return n; })()`);
+  check(!["hanukkah", "fireworks", "kwanzaa", "diwali"].includes("${id}") || artInk < 20, `${id}: art stays out of the text safe area (${artInk} stray samples)`);
+  const chipTxt = await ev(`[...document.querySelectorAll("#chips .chip:not([hidden])")].map((c) => c.textContent)`);
+  check(chipTxt.length >= 6 && (id !== "diwali" || chipTxt.includes("Happy Diwali")) && (["starlight", "garland", "lanterns", "evergreen"].includes(id) ? chipTxt.length === 6 : chipTxt.length === 7), `${id}: headline chips ${JSON.stringify(chipTxt.length)}`);
   const w = await ev(`document.getElementById("card-canvas").toDataURL("image/png").split(",")[1]`); writeFileSync(join(out, `card-${id}.png`), Buffer.from(w, "base64"));
 }
-check(new Set(sums).size === 4, "the four templates produce four different images");
+check(new Set(sums).size === 8, "the eight templates produce eight different images");
 
 // Worst-case text stays inside the safe area and does not clip.
 const worst = await ev(`(async () => { const { planText } = await import("./render.js"); const { SAFE } = await import("./templates.js"); const ctx = document.createElement("canvas").getContext("2d");
@@ -141,7 +145,7 @@ await ev(`document.querySelector('input[name="template"]:checked').focus()`);
 const key = (k, code) => send("Input.dispatchKeyEvent", { type: "keyDown", text: k === "Enter" ? "\r" : undefined, key: k, code, windowsVirtualKeyCode: code === "ArrowRight" ? 39 : 13 }).then(() => send("Input.dispatchKeyEvent", { type: "keyUp", key: k, code, windowsVirtualKeyCode: code === "ArrowRight" ? 39 : 13 }));
 await key("ArrowRight", "ArrowRight"); await sleep(200);
 check(await ev(`document.querySelector('input[name="template"]:checked').value`) === "garland", "arrow key moves to the next design");
-await ev(`document.querySelectorAll(".chip")[3].focus()`); await key("Enter", "Enter"); await sleep(300);
+await ev(`[...document.querySelectorAll(".chip")].find((c) => c.textContent === "Happy New Year").focus()`); await key("Enter", "Enter"); await sleep(300);
 check(await ev(`document.getElementById("headline").value`) === "Happy New Year", "headline chip works from the keyboard");
 check(await ev(`(() => { document.querySelector('input[name="template"]:checked').focus(); const l = document.querySelector(".tpl:has(input:checked)"); return getComputedStyle(l).outlineStyle !== "none" || getComputedStyle(l).outlineWidth !== "0px"; })()`), "focused design shows a visible focus ring");
 
