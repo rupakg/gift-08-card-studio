@@ -1,72 +1,70 @@
-# Plain template (HTML, CSS, JS)
+# Card Studio (Gift 8)
 
-![App preview](og/og.png)
+![Card Studio preview](og/og.png)
 
-Base for the plain-stack gift apps. No build step, no dependencies, no third-party scripts. MIT licensed.
+Pick one of four original designs, write a headline, a message and an optional To and From, then save the card as a 1080 x 1350 PNG or print it on one A4 or Letter page. Free, MIT licensed, provided as-is.
 
-## Use it
+Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
 
-1. Copy this folder to `apps/gift-NN-<slug>/` (it is push-ready as its own repo). Then rename the package: `npm pkg set name=gift-NN-<slug>` (same as the folder and GitHub repo; never leave `playing-santa-gift-plain`). `npm run build` fails if the name is wrong.
-2. In `index.html` set `data-gift="N"` on `<html>` (the gift number from `series-config.json`), set `data-skin` (`warm` or `utility`), replace `APP NAME` and the `REPLACE` text, and add your app markup inside `<main>`.
-3. Put app logic in `app.js` (or new modules). Use token variables from `tokens/tokens.css`; never fork the token files.
-4. Run locally: `python3 -m http.server 90NN` in this folder (NN = two-digit gift number, so 9001 for gift 1; the hub uses 9000), then open http://localhost:90NN (ES modules need http, not `file://`).
-5. Checks: `npm run lint` and `npm run build` (the build step only runs the repo check: LICENSE, README, package name equals the app name, disclaimer plumbing, no third-party scripts, key-pattern scan).
+Try it: [Card Studio](https://gift-08-card-studio.vercel.app/)
 
-## What is shared (do not edit the copies)
+**Nothing you type is saved or sent anywhere.** No accounts, ads, tracking or network calls. The card is drawn in your browser with the Canvas API.
 
-- `series-config.json` and `series-config.js`: series name, title pattern, disclaimer, license and hub URLs, the 16 gifts. Edit only `templates/series-config.json`, then run `python execution/scripts/holiday_sync_templates.py`.
-- `tokens/`: tokens, motion primitives (`fx-fade-rise`, `fx-reveal`, `fx-sparkle`, `fx-ribbon`, `fx-confetti`) and `graphics.js` helpers. Frozen at end of Dec 14.
-- `scripts/check-repo.mjs`: shared repo check, also run in CI.
+## How to use
 
-## Shell
+1. Under **Step 1, Choose a design**, pick Starlight, Paper Garland, Lanterns or Evergreen (arrow keys move between them).
+2. Under **Step 2, Write your words**, type a **Headline** (or tap an idea such as "Warm Wishes"), a **Message** (up to 280 characters, line breaks allowed), and optionally **To** and **From**. Choose a **Type style**: Classic serif, Clean sans or Soft italic.
+3. Watch the card in **Step 3, Preview and save**. If the text is too long for the design, a warning appears under the message.
+4. Press **Download PNG** to save the picture. On an iPhone it lands in the Files app.
+5. To put it in Photos on a phone, press **Share or save to Photos** (shown when your browser can share files) and choose Save Image. If that button is missing or fails, press **Show image to press and hold**, then press and hold the picture and choose Save Image or Add to Photos.
+6. Press **Print card** to print: only the card is printed, 190 mm wide, on one A4 or Letter page.
 
-`shell.js` renders the header and footer from config: disclaimer, MIT link, "Gift N" badge (no total) and hub link, then the author credit ("Made with a red heart by Rupak Ganguly", linked) and a "Follow: Substack | X | LinkedIn" row, both centered on their own lines. The credit and links come from `author` in `series-config.json` (single source, synced by `holiday_sync_templates.py`); never retype them. Favicons (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) are generated per app by `execution/scripts/holiday_favicons.py --app . --patch-html` (accent from the gift's config; Next.js: `--out public`). `share.js` provides the share button (Web Share API, copy-link fallback). Copy is never retyped per app.
+## Stack
 
-## Data and "Data as of"
+Plain HTML, CSS and ES modules plus Canvas 2D. No dependencies, no build step, no backend, no third-party scripts, no API keys. System fonts only (nothing bundled, nothing downloaded). No storage: the card lives in memory.
 
-Put data in `data/*.json` with a `dataAsOf` field and call `loadData("name")` from `app.js`; the "Data as of" line fills itself.
+## Run it
+
+```
+python3 -m http.server 9008   # then open http://localhost:9008 (ES modules need http, not file://)
+npm test                      # text wrapping and fitting, limits, contrast, file names (node:test, Node 20+)
+npm run lint
+npm run build                 # repo check: LICENSE, README, disclaimer, no third-party scripts, key scan
+node --experimental-websocket scripts/browser-check.mjs [outDir]   # optional: needs Google Chrome
+```
+
+## How it works
+
+- `layout.js` is pure logic with no DOM: `wrapLines`, `fitText` (largest whole font size that fits a box), `cleanCard` (limits), WCAG `contrast`, a seeded random generator and `fileName`. Tests use a fake font where every character is half the font size wide, so wrapping and fitting are hand-checkable.
+- `templates.js` draws each design with Canvas calls (gradients, paths, circles). A seeded random generator keeps stars and confetti in the same place every time. `SAFE` is the text area every design keeps mostly clear.
+- `render.js` lays out and draws headline, divider, message and signature, shrinking text to fit.
+- `app.js` wires the form, keeps the PNG ready for saving, and handles download, share sheet, press-and-hold and print.
+
+## Real iPhone test (author step, not done by the builder)
+
+Safari on an iPhone, on the deployed URL:
+1. Pick each design, type a headline and message, check the preview matches what you typed.
+2. Tap **Download PNG**: confirm the download prompt, open Files, Downloads, and confirm a 1080 x 1350 picture opens.
+3. Tap **Share or save to Photos**: in the share sheet choose Save Image, confirm it appears in Photos.
+4. Tap **Show image to press and hold**, press and hold the picture, choose Add to Photos or Save Image, confirm it appears in Photos.
+5. Rotate to landscape and back; confirm no sideways scrolling and that taps are easy.
+6. Optional: Print card, choose a printer or Save as PDF, confirm one page.
+Also try Android Chrome and one desktop browser.
 
 ## Open Graph
 
-Per-app image slot: `og/og.png` (1200 x 630). Replace the `REPLACE_ME` host in `index.html` once the Vercel URL exists. Check the preview on the unlisted URL before release and never change the image afterwards.
-
-## Motion
-
-Animate `transform` and `opacity` only. Define animations inside `@media (prefers-reduced-motion: no-preference)`. See `tokens/motion.css`. No external assets.
-
-## Security
-
-`vercel.json` sets a strict Content-Security-Policy (self only), which also blocks accidental third-party scripts. Inline `<script>` is not allowed by it.
+`og/og.png` is an original 1200 x 630 image (source `og/og.svg`, rendered with `rsvg-convert -w 1200 -h 630 og/og.svg -o og/og.png`). Its tags point at https://gift-08-card-studio.vercel.app/
 
 ## Attributions
 
-List any third-party art, fonts or code here (none by default).
+- All artwork (the four card designs, hero sparkles, favicon, OG image) is original, drawn in code for this project and released under the MIT license with the app.
+- Fonts: none bundled. The card and the page use fonts already on your device (system and common serif stacks such as Iowan Old Style, Palatino, Georgia, system-ui). The look varies a little by device.
+- No third-party code, images, icons, characters, brands or music. Designs are neutral and multi-holiday on purpose.
 
-## Responsive checklist
+## Limits
 
-- [ ] Viewport meta (`width=device-width, initial-scale=1, viewport-fit=cover`) or Next.js `viewport` export present (enforced by `check-repo.mjs`).
-- [ ] No horizontal scroll at 320 px wide; test 320, 375, 414, 768.
-- [ ] Mobile-first CSS; breakpoints 360, 600, 900 px; fluid type and spacing from tokens.
-- [ ] Tap targets at least 44x44 px (`--tap`); spacing between adjacent targets.
-- [ ] Inputs at 16 px font-size minimum (no iOS zoom).
-- [ ] `100dvh`, never `100vh`; safe-area insets respected (`--safe-*`).
-- [ ] Canvas sized with `fitCanvas()` (devicePixelRatio); SVG uses viewBox and `width: 100%`.
-- [ ] Every hover effect has a touch equivalent (`:active` or `:focus-visible`); use `@media (hover: hover)`.
-- [ ] Print output unchanged.
-- [ ] Checked on a real phone before release (not done by the foundation build).
+The card is a picture of what your device draws; fonts differ between devices. Very long text shrinks to a minimum size and a warning shows when it still does not fit. The Share sheet needs a browser that can share files (iOS Safari and Android Chrome can; many desktop browsers cannot, and then the button is hidden). Not yet tested on a real phone.
 
 ## License
 
 MIT, see `LICENSE`. Hosting: Vercel (`*.vercel.app`).
-
-## App README (required in every gift repo)
-
-Each gift's README starts with its title, a one-paragraph description, then these lines, each on its own line:
-
-```
-Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
-
-Try it: [<App name>](https://gift-NN-<slug>.vercel.app/)
-```
-
-Then a `## How to use` section (numbered, step by step, using the exact button and field names from the UI, with separate sender and receiver paths where the app has both), placed before `## Stack`. Take the hub and app URLs from `series-config.json`; fill the app link once the Vercel URL exists.

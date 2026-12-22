@@ -67,7 +67,7 @@
 .hold-panel p { max-width: none; }
 .preview-note { margin-top: var(--space-3); }
 
-@media (min-width: 600px) and (max-width: 899px) { .tpl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 600px) { .tpl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 600px) {
   .field-row { grid-template-columns: 1fr 1fr; }
   .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
