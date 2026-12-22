@@ -12,7 +12,7 @@ Try it: [Card Studio](https://gift-08-card-studio.vercel.app/)
 
 ## How to use
 
-1. Under **Step 1, Choose a design**, pick Starlight, Paper Garland, Lanterns or Evergreen (arrow keys move between them).
+1. Under **Step 1, Choose a design**, pick Starlight, Paper Garland, Lanterns or Christmas Tree (arrow keys move between them).
 2. Under **Step 2, Write your words**, type a **Headline** (or tap an idea such as "Warm Wishes"), a **Message** (up to 280 characters, line breaks allowed), and optionally **To** and **From**. Choose a **Type style**: Classic serif, Clean sans or Soft italic.
 3. Watch the card in **Step 3, Preview and save**. If the text is too long for the design, a warning appears under the message.
 4. Press **Download PNG** to save the picture. On an iPhone it lands in the Files app.
@@ -57,7 +57,7 @@ Also try Android Chrome and one desktop browser.
 
 ## Attributions
 
-- All artwork (the eight card designs: Starlight, Paper Garland, Lanterns, Evergreen, Hanukkah Lights, New Year Fireworks, Kwanzaa Candles and Diwali Diyas, hero sparkles, favicon, OG image) is original, drawn in code for this project and released under the MIT license with the app.
+- All artwork (the eight card designs: Starlight, Paper Garland, Lanterns, Christmas Tree, Hanukkah Lights, New Year Fireworks, Kwanzaa Candles and Diwali Diyas, hero sparkles, favicon, OG image) is original, drawn in code for this project and released under the MIT license with the app.
 - Fonts: none bundled. The card and the page use fonts already on your device (system and common serif stacks such as Iowan Old Style, Palatino, Georgia, system-ui). The look varies a little by device.
 - No third-party code, images, icons, characters, brands or music. Designs are neutral and multi-holiday on purpose.
 

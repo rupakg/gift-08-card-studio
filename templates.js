@@ -108,13 +108,24 @@ function sprig(ctx, x, y, len, ang, leaf, berry) {
   dot(ctx, 0, -len - 4, 15, berry); dot(ctx, 20, -len + 14, 12, berry); dot(ctx, -18, -len + 20, 11, berry);
   ctx.restore();
 }
-function drawEvergreen(ctx, W, H) {
+function drawChristmas(ctx, W, H, rand) {
   vgrad(ctx, W, H, [[0, "#16392B"], [1, "#1F4D3A"]]);
+  for (let i = 0; i < 60; i++) { // snow, kept out of the text area
+    const x = rand() * W, y = rand() * H; if (x > SAFE.x - 20 && x < SAFE.x + SAFE.w + 20 && y > SAFE.y && y < SAFE.y + SAFE.h) continue;
+    dot(ctx, x, y, 2 + rand() * 3.5, "#F6F1E4", 0.35 + rand() * 0.5);
+  }
   const leaf = ["#6FA383", "#4F8A68", "#8DBB9B"];
-  sprig(ctx, 90, 1290, 330, 0.28, leaf, "#F28B82"); sprig(ctx, 190, 1320, 250, -0.12, leaf, "#F2C879");
-  sprig(ctx, 990, 1290, 330, -0.28, leaf, "#F28B82"); sprig(ctx, 890, 1320, 250, 0.12, leaf, "#F2C879");
-  sprig(ctx, 70, 330, 190, Math.PI - 0.5, leaf, "#F2C879"); sprig(ctx, 1010, 330, 190, Math.PI + 0.5, leaf, "#F2C879");
+  sprig(ctx, 90, 1290, 330, 0.28, leaf, "#E0483F"); sprig(ctx, 990, 1290, 330, -0.28, leaf, "#E0483F");
+  sprig(ctx, 70, 330, 190, Math.PI - 0.5, leaf, "#E0483F"); sprig(ctx, 1010, 330, 190, Math.PI + 0.5, leaf, "#E0483F");
   sparkle(ctx, 540, 150, 30, "#F2C879"); sparkle(ctx, 400, 190, 14, "#F2C879", 0.8); sparkle(ctx, 680, 190, 14, "#F2C879", 0.8);
+  // A decorated tree and two gifts along the bottom, below the text area.
+  const tier = (top, bot, half, color) => { ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(540, top); ctx.lineTo(540 + half, bot); ctx.lineTo(540 - half, bot); ctx.closePath(); ctx.fill(); };
+  ctx.fillStyle = "#7A4B2A"; ctx.fillRect(540 - 17, 1272, 34, 30);
+  tier(1205, 1276, 118, "#3F9C68"); tier(1165, 1232, 88, "#4DB07A"); tier(1125, 1188, 58, "#5BC088");
+  sparkle(ctx, 540, 1116, 22, "#F2C879");
+  [[520, 1160, "#E0483F"], [566, 1180, "#F2C879"], [500, 1215, "#F2C879"], [580, 1224, "#E0483F"], [535, 1252, "#E0483F"], [470, 1260, "#F2C879"], [610, 1262, "#7FD1E8"], [545, 1210, "#7FD1E8"]].forEach(([x, y, c]) => dot(ctx, x, y, 7, c));
+  const gift = (x, y, w, h, box, ribbon) => { ctx.fillStyle = box; ctx.fillRect(x, y, w, h); ctx.fillStyle = ribbon; ctx.fillRect(x + w / 2 - 5, y, 10, h); ctx.fillRect(x, y + h * 0.3, w, 9); ctx.beginPath(); ctx.ellipse(x + w / 2 - 12, y - 6, 12, 8, -0.4, 0, TAU); ctx.ellipse(x + w / 2 + 12, y - 6, 12, 8, 0.4, 0, TAU); ctx.fill(); };
+  gift(370, 1252, 56, 50, "#E0483F", "#F2C879"); gift(660, 1240, 66, 62, "#F2C879", "#E0483F");
   inset(ctx, W, H, 34, "#E3BE6E", 3, 0.9); inset(ctx, W, H, 48, "#E3BE6E", 1.5, 0.55);
 }
 
@@ -232,7 +243,7 @@ export const TEMPLATES = [
   { id: "starlight", name: "Starlight", note: "Night sky and string lights", seed: 11, draw: drawStarlight, palette: { text: "#FBF3E4", soft: "#E8DCC4", accent: "#F2C879", bg: ["#12213F", "#27336A"] } },
   { id: "garland", name: "Paper Garland", note: "Cream paper and bunting", seed: 23, draw: drawGarland, palette: { text: "#2B2320", soft: "#5A4B42", accent: "#B02A52", bg: ["#FBF1E1"] } },
   { id: "lanterns", name: "Lanterns", note: "Glowing lanterns at dusk", seed: 37, draw: drawLanterns, palette: { text: "#FFF4E0", soft: "#F1DDB8", accent: "#E3BE6E", bg: ["#3B1330", "#5B2142"] } },
-  { id: "evergreen", name: "Evergreen", note: "Sprigs and berries", seed: 41, draw: drawEvergreen, palette: { text: "#F6F1E4", soft: "#DCE7D6", accent: "#E3BE6E", bg: ["#16392B", "#1F4D3A"] } },
+  { id: "christmas", suggestions: [{ headline: "Merry Christmas", message: "Wishing you a warm, cozy Christmas full of love and laughter." }, { headline: "Merry and Bright", message: "May your holidays be merry, bright and surrounded by the people you love." }, { headline: "Joy to the World", message: "Sending you joy, peace and a heart full of good cheer this Christmas." }], name: "Christmas Tree", note: "Tree, gifts and snow", seed: 41, draw: drawChristmas, palette: { text: "#F6F1E4", soft: "#DCE7D6", accent: "#E3BE6E", bg: ["#16392B", "#1F4D3A"] } },
   { id: "hanukkah", suggestions: [{ headline: "Happy Hanukkah", message: "Wishing you eight nights of light, warmth and time together." }, { headline: "Festival of Lights", message: "May the lights you kindle bring joy to your home and to everyone you love." }, { headline: "Chag Urim Sameach", message: "Wishing you a bright and joyful Festival of Lights." }], name: "Hanukkah Lights", note: "Menorah and stars", seed: 53, draw: drawHanukkah, palette: { text: "#F4F8FF", soft: "#D5E1F7", accent: "#E3BE6E", bg: ["#0F2457", "#1B3A8C"] } },
   { id: "fireworks", suggestions: [{ headline: "Cheers to a New Year", message: "Here's to new chapters, good company and every bright moment ahead." }, { headline: "Here's to New Beginnings", message: "May the new year bring fresh starts, good health and plenty to celebrate." }, { headline: "Hello, New Year", message: "Welcome in the year with hope, laughter and the people you love." }], name: "New Year Fireworks", note: "Bursts in a midnight sky", seed: 59, draw: drawFireworks, palette: { text: "#FFF6E5", soft: "#E3DCEE", accent: "#F2C879", bg: ["#06070F", "#141233"] } },
   { id: "kwanzaa", suggestions: [{ headline: "Joyous Kwanzaa", message: "Wishing you a week of reflection, community and joy as the candles are lit." }, { headline: "Heri za Kwanzaa", message: "Happy Kwanzaa! May these days bring togetherness, reflection and joy to your home." }, { headline: "Heritage and Community", message: "Celebrating family, heritage and the community that holds us together." }], name: "Kwanzaa Candles", note: "Kinara and woven band", seed: 61, draw: drawKwanzaa, palette: { text: "#2B2320", soft: "#5A4B42", accent: "#1F7A3E", bg: ["#FAF0DC"] } },

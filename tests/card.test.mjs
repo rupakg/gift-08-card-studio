@@ -136,5 +136,5 @@ test("designs that suggest headlines: one message each, unique, within limits, a
       assert.ok(x.message.length > 0 && x.message.length <= LIMITS.message, `${t.id} ${x.headline} message`);
     }
   }
-  assert.deepEqual(TEMPLATES.filter((t) => t.suggestions).map((t) => t.id), ["hanukkah", "fireworks", "kwanzaa", "diwali"]);
+  assert.deepEqual(TEMPLATES.filter((t) => t.suggestions).map((t) => t.id), ["christmas", "hanukkah", "fireworks", "kwanzaa", "diwali"]);
 });
