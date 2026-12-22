@@ -47,7 +47,7 @@ const SMALLTAPS = `[...document.querySelectorAll("button:not([hidden]), summary,
 const setv = (id, v) => ev(`(() => { const e = document.getElementById(${JSON.stringify(id)}); e.value = ${JSON.stringify(v)}; e.dispatchEvent(new Event("input", { bubbles: true })); })()`);
 const settle = () => sleep(250);
 const pngSize = (buf) => ({ w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), sig: buf.subarray(0, 8).toString("hex") });
-// A fixed probe of the card: how many pixels differ from the top-left background colour inside the text safe area.
+// A fixed probe of the card: how many pixels differ from the top-left background color inside the text safe area.
 const INK = `(() => { const c = document.getElementById("card-canvas"); const d = c.getContext("2d").getImageData(130, 250, 820, 850).data; const bg = [d[0], d[1], d[2]]; let n = 0; for (let i = 0; i < d.length; i += 16) if (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 120) n++; return n; })()`;
 
 await open(BASE); await sleep(300); if (pageErrors.length) { console.log(pageErrors); process.exit(1); }

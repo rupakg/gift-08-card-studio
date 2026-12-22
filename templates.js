@@ -1,5 +1,5 @@
 // Four original card templates, drawn with Canvas 2D (no images, no fonts, no third-party art).
-// Each template: id, name, palette (colours the text and checks use) and draw(ctx, W, H, rand).
+// Each template: id, name, palette (colors the text and checks use) and draw(ctx, W, H, rand).
 import { seeded } from "./layout.js";
 
 export const CARD_W = 1080;
@@ -151,7 +151,7 @@ function star6(ctx, x, y, r, color, width, alpha = 1) {
   ctx.restore();
 }
 function flame(ctx, x, baseY, h, glow) {
-  const g = ctx.createRadialGradient(x, baseY - h * 0.5, 2, x, baseY - h * 0.5, h * 1.9); g.addColorStop(0, glow); g.addColorStop(1, glow.replace(/[\d.]+\)$/, "0)")); // fade to the same colour, not black, so it stays clean on light paper
+  const g = ctx.createRadialGradient(x, baseY - h * 0.5, 2, x, baseY - h * 0.5, h * 1.9); g.addColorStop(0, glow); g.addColorStop(1, glow.replace(/[\d.]+\)$/, "0)")); // fade to the same color, not black, so it stays clean on light paper
   ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, baseY - h * 0.5, h * 1.9, 0, TAU); ctx.fill(); ctx.restore();
   ctx.fillStyle = "#FFB84D"; ctx.beginPath(); ctx.moveTo(x, baseY - h); ctx.quadraticCurveTo(x + h * 0.42, baseY - h * 0.3, x, baseY); ctx.quadraticCurveTo(x - h * 0.42, baseY - h * 0.3, x, baseY - h); ctx.fill();
   ctx.fillStyle = "#FFE9A8"; ctx.beginPath(); ctx.moveTo(x, baseY - h * 0.62); ctx.quadraticCurveTo(x + h * 0.18, baseY - h * 0.22, x, baseY - h * 0.04); ctx.quadraticCurveTo(x - h * 0.18, baseY - h * 0.22, x, baseY - h * 0.62); ctx.fill();
@@ -161,7 +161,7 @@ function drawHanukkah(ctx, W, H, rand) {
   for (let i = 0; i < 60; i++) { const x = rand() * W, y = rand() * H; if (x > SAFE.x - 20 && x < SAFE.x + SAFE.w + 20 && y > SAFE.y && y < SAFE.y + SAFE.h) continue; dot(ctx, x, y, 1.5 + rand() * 2.2, "#E6EEFF", 0.3 + rand() * 0.5); }
   star6(ctx, 540, 130, 56, "#E3BE6E", 4); star6(ctx, 190, 150, 30, "#E3BE6E", 3, 0.8); star6(ctx, 890, 150, 30, "#E3BE6E", 3, 0.8);
   sparkle(ctx, 330, 100, 14, "#E6EEFF", 0.9); sparkle(ctx, 750, 100, 14, "#E6EEFF", 0.9); sparkle(ctx, 80, 560, 14, "#E6EEFF", 0.7); sparkle(ctx, 1000, 640, 14, "#E6EEFF", 0.7);
-  // Menorah: a gold bar on a stem and foot, eight candles at one height and a taller centre candle (the helper light).
+  // Menorah: a gold bar on a stem and foot, eight candles at one height and a taller center candle (the helper light).
   const gold = "#E3BE6E", cupY = 1262, step = 62;
   ctx.fillStyle = gold; ctx.beginPath(); ctx.roundRect(540 - 4 * step - 30, cupY, 8 * step + 60, 16, 8); ctx.fill();
   ctx.fillRect(540 - 9, cupY + 16, 18, 44); ctx.beginPath(); ctx.ellipse(540, cupY + 66, 90, 14, 0, 0, TAU); ctx.fill();
@@ -202,7 +202,7 @@ function drawFireworks(ctx, W, H, rand) {
 function drawKwanzaa(ctx, W, H) {
   ctx.fillStyle = "#FAF0DC"; ctx.fillRect(0, 0, W, H);
   const red = "#B3202C", black = "#1B1B1B", green = "#1F7A3E", gold = "#D9A441";
-  // Woven band: small diamonds in the three colours along the top.
+  // Woven band: small diamonds in the three colors along the top.
   [[64, 0]].forEach(([y, k]) => {
     for (let i = 0; i < 17; i++) {
       const x = 60 + i * 60, c = [red, black, green][(i + k) % 3];
@@ -253,7 +253,7 @@ function drawDiwali(ctx, W, H, rand) {
   inset(ctx, W, H, 36, "#F5C26B", 2, 0.65);
 }
 
-// text: headline and message colour, soft: signature colour, accent: divider; bg: every colour behind text (for contrast checks).
+// text: headline and message color, soft: signature color, accent: divider; bg: every color behind text (for contrast checks).
 export const TEMPLATES = [
   { id: "starlight", name: "Starlight", note: "Night sky and string lights", seed: 11, draw: drawStarlight, palette: { text: "#FBF3E4", soft: "#E8DCC4", accent: "#F2C879", bg: ["#12213F", "#27336A"] } },
   { id: "garland", name: "Paper Garland", note: "Cream paper and bunting", seed: 23, draw: drawGarland, palette: { text: "#2B2320", soft: "#5A4B42", accent: "#B02A52", bg: ["#FBF1E1"] } },

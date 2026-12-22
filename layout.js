@@ -87,7 +87,7 @@ export function fitText(text, { maxWidth, maxHeight, maxSize, minSize, lineHeigh
   return { size: minSize, lines, height: lines.length * minSize * lineHeight, clipped: all.length > fit };
 }
 
-/** WCAG relative luminance and contrast ratio for #RRGGBB colours. */
+/** WCAG relative luminance and contrast ratio for #RRGGBB colors. */
 export function luminance(hex) {
   const n = parseInt(hex.slice(1), 16);
   const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {

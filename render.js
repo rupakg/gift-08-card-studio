@@ -19,7 +19,7 @@ export function planText(ctx, card) {
   const sigH = sigLines.length * 56;
   const mainH = head.height + rules + body.height;
   const total = mainH + (sigH ? (hasBody ? gap : 0) + sigH : 0);
-  // The To / From signature sits at the bottom of the safe area; headline and message are centred in the space above it.
+  // The To / From signature sits at the bottom of the safe area; headline and message are centered in the space above it.
   const avail = SAFE.h - (sigH ? sigH + gap : 0);
   return { head, body, sigLines, gap, rule, total, top: SAFE.y + Math.max(0, (avail - mainH) / 2), sigTop: SAFE.y + SAFE.h - sigH };
 }

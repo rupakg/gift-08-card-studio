@@ -41,13 +41,13 @@ test("worked example 3: fitText keeps the max size when the text already fits, a
   assert.equal(fitText("   ", { maxWidth: 300, maxHeight: 60, maxSize: 40, minSize: 16 }, fake).lines.length, 0);
 });
 
-test("contrast: black on white is 21:1, same colour is 1:1", () => {
+test("contrast: black on white is 21:1, same color is 1:1", () => {
   assert.ok(Math.abs(contrast("#000000", "#FFFFFF") - 21) < 1e-9);
   assert.equal(contrast("#336699", "#336699"), 1);
   assert.ok(Math.abs(luminance("#FFFFFF") - 1) < 1e-12);
 });
 
-test("every template text colour has at least 4.5:1 against every background colour behind the text", () => {
+test("every template text color has at least 4.5:1 against every background color behind the text", () => {
   for (const t of TEMPLATES) {
     for (const bg of t.palette.bg) {
       assert.ok(contrast(t.palette.text, bg) >= 4.5, `${t.id} text on ${bg}`);
