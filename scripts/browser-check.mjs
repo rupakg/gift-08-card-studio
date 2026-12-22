@@ -88,6 +88,26 @@ for (const id of ["starlight", "garland", "lanterns", "evergreen", "hanukkah", "
 }
 check(new Set(sums).size === 8, "the eight templates produce eight different images");
 
+// Every suggested headline and message fits every design's text area in every type style without clipping.
+const sugFit = await ev(`(async () => { const { planText } = await import("./render.js"); const { TEMPLATES } = await import("./templates.js"); const { HEADLINE_PRESETS } = await import("./layout.js"); const ctx = document.createElement("canvas").getContext("2d");
+  const all = [...HEADLINE_PRESETS, ...TEMPLATES.flatMap((t) => t.suggestions || [])]; const bad = [];
+  for (const sug of all) for (const type of ["serif", "sans", "italic"]) { const plan = planText(ctx, { type, ...sug, to: "A friendly name", from: "Another name" }); if (plan.head.clipped || plan.body.clipped || plan.total > 850) bad.push(sug.headline + "/" + type); }
+  return { n: all.length, bad }; })()`);
+check(sugFit.bad.length === 0, `all ${sugFit.n} suggested headline + message pairs fit unclipped in every type style ` + JSON.stringify(sugFit.bad));
+// Picking a design fills in its headline and message; typed words are left alone; chips fill both fields.
+await ev(`document.querySelector('input[name="template"][value="starlight"]').click()`); await settle();
+await ev(`document.querySelector('input[name="template"][value="diwali"]').click()`); await settle();
+check(await ev(`document.getElementById("headline").value`) === "Happy Diwali" && (await ev(`document.getElementById("message").value`)).startsWith("May the festival of lights"), "choosing Diwali Diyas fills its headline and message");
+await ev(`[...document.querySelectorAll(".chip")].find((c) => c.textContent === "Shubh Deepavali").click()`); await settle();
+check((await ev(`document.getElementById("message").value`)).includes("Deepavali"), "a design chip fills its matching message too");
+await ev(`(() => { const m = document.getElementById("message"); m.value = "My own words."; m.dispatchEvent(new Event("input", { bubbles: true })); })()`);
+await ev(`document.querySelector('input[name="template"][value="hanukkah"]').click()`); await settle();
+check(await ev(`document.getElementById("message").value`) === "My own words.", "switching design keeps words the user typed");
+await ev(`[...document.querySelectorAll(".chip")].find((c) => c.textContent === "Thank You").click()`); await settle();
+check((await ev(`document.getElementById("message").value`)).startsWith("Thank you for your kindness"), "a generic chip fills headline and message");
+await ev(`document.querySelector('input[name="template"][value="starlight"]').click()`); await settle();
+check(await ev(`document.getElementById("headline").value`) === "Thank You", "after a chip, switching design keeps the chosen words (not overwritten)");
+
 // Worst-case text stays inside the safe area and does not clip.
 const worst = await ev(`(async () => { const { planText } = await import("./render.js"); const { SAFE } = await import("./templates.js"); const ctx = document.createElement("canvas").getContext("2d");
   const out = [];

@@ -6,13 +6,21 @@ export const LIMITS = { headline: 60, message: 280, from: 40, to: 40 };
 export const DEFAULT_CARD = {
   template: "starlight",
   type: "serif",
-  headline: "Happy Holidays",
+  headline: "Happy Holidays", // keep equal to HEADLINE_PRESETS[0] (a test checks)
   message: "Wishing you warmth, rest and good company this season.",
   to: "",
   from: "",
 };
 
-export const HEADLINE_PRESETS = ["Happy Holidays", "Season's Greetings", "Warm Wishes", "Happy New Year", "Thank You", "Peace and Joy"];
+// Generic headline ideas, each with one matching message. Choosing one fills both fields; the user can change either.
+export const HEADLINE_PRESETS = [
+  { headline: "Happy Holidays", message: "Wishing you warmth, rest and good company this season." },
+  { headline: "Season's Greetings", message: "Thinking of you and sending warm wishes for a peaceful season." },
+  { headline: "Warm Wishes", message: "May your days be gentle and your table full of people you love." },
+  { headline: "Happy New Year", message: "Here's to fresh starts, small joys and a year that treats you kindly." },
+  { headline: "Thank You", message: "Thank you for your kindness. It meant more than I can say." },
+  { headline: "Peace and Joy", message: "Wishing you peace in your heart and joy in every day ahead." },
+];
 
 /** Trim, collapse stray whitespace, cap length. Never returns null. Message keeps up to 7 lines; runs of blank lines collapse to one. */
 export function cleanCard(input, templateIds, typeIds) {

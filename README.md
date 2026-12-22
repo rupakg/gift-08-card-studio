@@ -2,7 +2,7 @@
 
 ![Card Studio preview](og/og.png)
 
-Pick one of eight original designs, write a headline, a message and an optional To and From, then save the card as a 1080 x 1350 PNG or print it on one A4 or Letter page. Free, MIT licensed, provided as-is.
+Pick one of eight original designs (each one fills in a suggested headline and message that you can change), write your own headline, a message and an optional To and From, then save the card as a 1080 x 1350 PNG or print it on one A4 or Letter page. Free, MIT licensed, provided as-is.
 
 Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
 

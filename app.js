@@ -58,16 +58,21 @@ for (const id of TYPE_IDS) {
 }
 const chips = $("chips");
 // Up to three extra suggestions that belong to the chosen design (for example "Happy Diwali"); hidden for designs without any.
-const designChips = [0, 1, 2].map(() => {
+// Every suggestion is a headline plus one matching message. Choosing it fills both fields, and both stay editable.
+function applySuggestion(sug, note) {
+  $("headline").value = sug.headline; $("message").value = sug.message;
+  dirty = true; $("fill-note").textContent = note || ""; // an explicit choice: switching design afterwards will not replace it
+  update({ animate: false });
+}
+const makeChip = (sug) => {
   const b = Object.assign(document.createElement("button"), { type: "button", className: "chip", hidden: true });
-  b.addEventListener("click", () => { $("headline").value = b.textContent; update({ animate: false }); });
+  b.addEventListener("click", () => applySuggestion(b._sug, "Headline and message filled in. Change either one however you like."));
   chips.append(b);
   return b;
-});
-for (const text of HEADLINE_PRESETS) {
-  const b = Object.assign(document.createElement("button"), { type: "button", className: "chip", textContent: text });
-  b.addEventListener("click", () => { $("headline").value = text; update({ animate: false }); });
-  chips.append(b);
+};
+const designChips = [0, 1, 2].map(makeChip);
+for (const sug of HEADLINE_PRESETS) {
+  const b = makeChip(); b.hidden = false; b.textContent = sug.headline; b._sug = sug;
 }
 $("headline").value = card.headline; $("message").value = card.message;
 $("headline").maxLength = LIMITS.headline; $("message").maxLength = LIMITS.message; $("to").maxLength = LIMITS.to; $("from").maxLength = LIMITS.from;
@@ -101,11 +106,22 @@ function update({ animate = false } = {}) {
     if (!$("hold-panel").hidden) refreshHold();
   });
   $("msg-count").textContent = `${[...$("message").value].length} of ${LIMITS.message} characters`;
-  const suggested = TEMPLATES.find((t) => t.id === card.template)?.headlines || [];
-  designChips.forEach((b, i) => { b.hidden = !suggested[i]; if (suggested[i]) b.textContent = suggested[i]; });
+  const suggested = TEMPLATES.find((t) => t.id === card.template)?.suggestions || [];
+  designChips.forEach((b, i) => { b.hidden = !suggested[i]; if (suggested[i]) { b.textContent = suggested[i].headline; b._sug = suggested[i]; } });
   chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c.textContent === card.headline)));
 }
-document.querySelectorAll('input[name="template"]').forEach((i) => i.addEventListener("change", () => update({ animate: true })));
+// Picking a design fills in its first headline and message, unless the user has already typed their own words.
+let dirty = false;
+for (const id of ["headline", "message"]) $(id).addEventListener("input", () => { dirty = true; $("fill-note").textContent = ""; });
+document.querySelectorAll('input[name="template"]').forEach((i) => i.addEventListener("change", () => {
+  const t = TEMPLATES.find((x) => x.id === i.value);
+  if (!dirty) {
+    const sug = t?.suggestions?.[0] || HEADLINE_PRESETS[0];
+    $("headline").value = sug.headline; $("message").value = sug.message;
+    $("fill-note").textContent = t?.suggestions ? "Headline and message filled in for this design. Change either one however you like." : "";
+  }
+  update({ animate: true });
+}));
 document.querySelectorAll('input[name="type"]').forEach((i) => i.addEventListener("change", () => update()));
 ["headline", "message", "to", "from"].forEach((id) => $(id).addEventListener("input", () => update()));
 syncControls(); update({ animate: false });

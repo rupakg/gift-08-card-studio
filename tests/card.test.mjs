@@ -92,8 +92,9 @@ test("cleanCard enforces limits, strips control characters from one-line fields 
 
 test("defaults and presets obey the limits and use only neutral wording", () => {
   assert.ok(DEFAULT_CARD.headline.length <= LIMITS.headline && DEFAULT_CARD.message.length <= LIMITS.message);
-  assert.ok(HEADLINE_PRESETS.length >= 5 && HEADLINE_PRESETS.every((h) => h.length <= LIMITS.headline));
-  assert.ok(!/christmas|hanukkah|diwali|kwanzaa|easter/i.test(HEADLINE_PRESETS.join(" "))); // generic chips stay neutral; holiday headlines belong to their design
+  assert.ok(HEADLINE_PRESETS.length >= 5 && HEADLINE_PRESETS.every((h) => h.headline.length <= LIMITS.headline && h.message.length > 0 && h.message.length <= LIMITS.message));
+  assert.deepEqual(HEADLINE_PRESETS[0], { headline: DEFAULT_CARD.headline, message: DEFAULT_CARD.message }); // default card = first suggestion
+  assert.ok(!/christmas|hanukkah|diwali|kwanzaa|easter/i.test(HEADLINE_PRESETS.map((h) => h.headline + " " + h.message).join(" "))); // generic chips stay neutral; holiday headlines belong to their design
 });
 
 test("seeded random is repeatable, different per seed and inside [0, 1)", () => {
@@ -126,11 +127,14 @@ test("the app source has no network calls, no remote fonts and no innerHTML on u
   }
 });
 
-test("designs that suggest headlines keep them unique, within the limit, and at most three", () => {
-  for (const t of TEMPLATES) if (t.headlines) {
-    assert.ok(t.headlines.length >= 1 && t.headlines.length <= 3, t.id);
-    assert.equal(new Set(t.headlines).size, t.headlines.length, t.id);
-    assert.ok(t.headlines.every((h) => h.length <= LIMITS.headline && !HEADLINE_PRESETS.includes(h)), t.id);
+test("designs that suggest headlines: one message each, unique, within limits, at most three", () => {
+  for (const t of TEMPLATES) if (t.suggestions) {
+    assert.ok(t.suggestions.length >= 1 && t.suggestions.length <= 3, t.id);
+    assert.equal(new Set(t.suggestions.map((x) => x.headline)).size, t.suggestions.length, t.id);
+    for (const x of t.suggestions) {
+      assert.ok(x.headline.length <= LIMITS.headline && !HEADLINE_PRESETS.some((p) => p.headline === x.headline), `${t.id} ${x.headline}`);
+      assert.ok(x.message.length > 0 && x.message.length <= LIMITS.message, `${t.id} ${x.headline} message`);
+    }
   }
-  assert.deepEqual(TEMPLATES.filter((t) => t.headlines).map((t) => t.id), ["hanukkah", "fireworks", "kwanzaa", "diwali"]);
+  assert.deepEqual(TEMPLATES.filter((t) => t.suggestions).map((t) => t.id), ["hanukkah", "fireworks", "kwanzaa", "diwali"]);
 });
