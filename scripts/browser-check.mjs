@@ -124,7 +124,7 @@ check((await ev(`document.getElementById("img-status").textContent`)).includes("
 // Press-and-hold fallback.
 await ev(`document.getElementById("show-img-btn").click()`); await sleep(500);
 const hold = await ev(`(() => { const i = document.getElementById("hold-img"); return { shown: !document.getElementById("hold-panel").hidden, w: i.naturalWidth, h: i.naturalHeight, exp: document.getElementById("show-img-btn").getAttribute("aria-expanded"), focus: document.activeElement.id }; })()`);
-check(hold.shown && hold.w === 1080 && hold.h === 1350 && hold.exp === "true" && hold.focus === "hold-panel", "Show image to press and hold: 1080 x 1350 image, expanded, focus moved " + JSON.stringify(hold));
+check(hold.shown && hold.w === 1080 && hold.h === 1350 && hold.exp === "true" && hold.focus === "hold-panel", "Show image: 1080 x 1350 image, expanded, focus moved " + JSON.stringify(hold));
 await setv("headline", "Warm Wishes"); await sleep(600);
 const holdUrl1 = await ev(`document.getElementById("hold-img").src`);
 check(holdUrl1.startsWith("blob:"), "held image refreshes after an edit");

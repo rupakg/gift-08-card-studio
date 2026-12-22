@@ -120,12 +120,12 @@ function celebrate() { const spot = $("confetti-spot"); confettiBurst(spot); set
 $("download-btn").addEventListener("click", async () => {
   await rafDone();
   const blob = await getBlob();
-  if (!blob) { say("Your browser could not make the picture. Try Show image to press and hold."); return; }
+  if (!blob) { say("Your browser could not make the picture. Try the Show image button."); return; }
   const url = URL.createObjectURL(blob);
   const a = Object.assign(document.createElement("a"), { href: url, download: fileName(card) });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 15000);
-  say(`Saved ${fileName(card)} to your downloads. On an iPhone it goes to the Files app; use Share or save to Photos, or Show image to press and hold, to put it in Photos.`);
+  say(`Saved ${fileName(card)} to your downloads. On an iPhone it goes to the Files app; use Share or save to Photos, or the Show image button, to put it in Photos.`);
   celebrate();
 });
 
@@ -135,7 +135,7 @@ if (canShareFiles) $("share-img-btn").hidden = false;
 $("share-img-btn").addEventListener("click", async () => {
   await rafDone();
   const blob = await getBlob();
-  if (!blob) { say("Your browser could not make the picture. Try Show image to press and hold."); return; }
+  if (!blob) { say("Your browser could not make the picture. Try the Show image button."); return; }
   const file = new File([blob], fileName(card), { type: "image/png" });
   try {
     await navigator.share({ files: [file], title: card.headline || "My card" });
@@ -143,7 +143,7 @@ $("share-img-btn").addEventListener("click", async () => {
     celebrate();
   } catch (err) {
     if (err && err.name === "AbortError") return; // the person closed the sheet
-    say("The share sheet did not open. Use Show image to press and hold, or Download PNG.");
+    say("The share sheet did not open. Use the Show image button, or Download PNG.");
     showHold(true);
   }
 });
@@ -159,7 +159,7 @@ async function refreshHold() {
 async function showHold(open) {
   const panel = $("hold-panel"), btn = $("show-img-btn");
   panel.hidden = !open; btn.setAttribute("aria-expanded", String(open));
-  btn.textContent = open ? "Hide the image" : "Show image to press and hold";
+  btn.textContent = open ? "Hide the image" : "Show image";
   if (open) { await rafDone(); await refreshHold(); panel.focus({ preventScroll: true }); panel.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion() ? "auto" : "smooth" }); }
 }
 $("show-img-btn").addEventListener("click", () => showHold($("hold-panel").hidden));

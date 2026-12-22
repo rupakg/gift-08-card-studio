@@ -16,7 +16,7 @@ Try it: [Card Studio](https://gift-08-card-studio.vercel.app/)
 2. Under **Step 2, Write your words**, type a **Headline** (or tap an idea such as "Warm Wishes"), a **Message** (up to 280 characters, line breaks allowed), and optionally **To** and **From**. Choose a **Type style**: Classic serif, Clean sans or Soft italic.
 3. Watch the card in **Step 3, Preview and save**. If the text is too long for the design, a warning appears under the message.
 4. Press **Download PNG** to save the picture. On an iPhone it lands in the Files app.
-5. To put it in Photos on a phone, press **Share or save to Photos** (shown when your browser can share files) and choose Save Image. If that button is missing or fails, press **Show image to press and hold**, then press and hold the picture and choose Save Image or Add to Photos.
+5. To put it in Photos on a phone, press **Share or save to Photos** (shown when your browser can share files) and choose Save Image. If that button is missing or fails, press **Show image**, then press and hold the picture and choose Save Image or Add to Photos.
 6. Press **Print card** to print: only the card is printed, 190 mm wide, on one A4 or Letter page.
 
 ## Stack
@@ -46,7 +46,7 @@ Safari on an iPhone, on the deployed URL:
 1. Pick each design, type a headline and message, check the preview matches what you typed.
 2. Tap **Download PNG**: confirm the download prompt, open Files, Downloads, and confirm a 1080 x 1350 picture opens.
 3. Tap **Share or save to Photos**: in the share sheet choose Save Image, confirm it appears in Photos.
-4. Tap **Show image to press and hold**, press and hold the picture, choose Add to Photos or Save Image, confirm it appears in Photos.
+4. Tap **Show image**, press and hold the picture, choose Add to Photos or Save Image, confirm it appears in Photos.
 5. Rotate to landscape and back; confirm no sideways scrolling and that taps are easy.
 6. Optional: Print card, choose a printer or Save as PDF, confirm one page.
 Also try Android Chrome and one desktop browser.
