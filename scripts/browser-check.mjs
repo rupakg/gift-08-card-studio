@@ -83,7 +83,7 @@ for (const id of ["starlight", "garland", "lanterns", "evergreen", "hanukkah", "
   const artInk = await ev(`(async () => { const { renderCard } = await import("./render.js"); const c = document.createElement("canvas"); renderCard(c, { template: "${id}", type: "serif" }, { textOn: false }); const d = c.getContext("2d").getImageData(130, 250, 820, 850).data; const bg = [d[0], d[1], d[2]]; let n = 0; for (let i = 0; i < d.length; i += 16) if (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 120) n++; return n; })()`);
   check(!["hanukkah", "fireworks", "kwanzaa", "diwali"].includes("${id}") || artInk < 20, `${id}: art stays out of the text safe area (${artInk} stray samples)`);
   const chipTxt = await ev(`[...document.querySelectorAll("#chips .chip:not([hidden])")].map((c) => c.textContent)`);
-  check(chipTxt.length >= 6 && (id !== "diwali" || chipTxt.includes("Happy Diwali")) && (["starlight", "garland", "lanterns", "evergreen"].includes(id) ? chipTxt.length === 6 : chipTxt.length === 7), `${id}: headline chips ${JSON.stringify(chipTxt.length)}`);
+  check((id !== "diwali" || chipTxt.includes("Shubh Deepavali")) && (["starlight", "garland", "lanterns", "evergreen"].includes(id) ? chipTxt.length === 6 : chipTxt.length === 9), `${id}: headline chips ${JSON.stringify(chipTxt.length)}`);
   const w = await ev(`document.getElementById("card-canvas").toDataURL("image/png").split(",")[1]`); writeFileSync(join(out, `card-${id}.png`), Buffer.from(w, "base64"));
 }
 check(new Set(sums).size === 8, "the eight templates produce eight different images");

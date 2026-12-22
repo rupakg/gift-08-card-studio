@@ -126,7 +126,11 @@ test("the app source has no network calls, no remote fonts and no innerHTML on u
   }
 });
 
-test("designs that suggest a headline keep it within the headline limit", () => {
-  for (const t of TEMPLATES) if (t.headline) assert.ok(t.headline.length <= LIMITS.headline, t.id);
-  assert.deepEqual(TEMPLATES.filter((t) => t.headline).map((t) => t.id), ["hanukkah", "fireworks", "kwanzaa", "diwali"]);
+test("designs that suggest headlines keep them unique, within the limit, and at most three", () => {
+  for (const t of TEMPLATES) if (t.headlines) {
+    assert.ok(t.headlines.length >= 1 && t.headlines.length <= 3, t.id);
+    assert.equal(new Set(t.headlines).size, t.headlines.length, t.id);
+    assert.ok(t.headlines.every((h) => h.length <= LIMITS.headline && !HEADLINE_PRESETS.includes(h)), t.id);
+  }
+  assert.deepEqual(TEMPLATES.filter((t) => t.headlines).map((t) => t.id), ["hanukkah", "fireworks", "kwanzaa", "diwali"]);
 });

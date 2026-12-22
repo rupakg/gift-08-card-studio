@@ -233,10 +233,10 @@ export const TEMPLATES = [
   { id: "garland", name: "Paper Garland", note: "Cream paper and bunting", seed: 23, draw: drawGarland, palette: { text: "#2B2320", soft: "#5A4B42", accent: "#B02A52", bg: ["#FBF1E1"] } },
   { id: "lanterns", name: "Lanterns", note: "Glowing lanterns at dusk", seed: 37, draw: drawLanterns, palette: { text: "#FFF4E0", soft: "#F1DDB8", accent: "#E3BE6E", bg: ["#3B1330", "#5B2142"] } },
   { id: "evergreen", name: "Evergreen", note: "Sprigs and berries", seed: 41, draw: drawEvergreen, palette: { text: "#F6F1E4", soft: "#DCE7D6", accent: "#E3BE6E", bg: ["#16392B", "#1F4D3A"] } },
-  { id: "hanukkah", headline: "Happy Hanukkah", name: "Hanukkah Lights", note: "Menorah and stars", seed: 53, draw: drawHanukkah, palette: { text: "#F4F8FF", soft: "#D5E1F7", accent: "#E3BE6E", bg: ["#0F2457", "#1B3A8C"] } },
-  { id: "fireworks", headline: "Cheers to a New Year", name: "New Year Fireworks", note: "Bursts in a midnight sky", seed: 59, draw: drawFireworks, palette: { text: "#FFF6E5", soft: "#E3DCEE", accent: "#F2C879", bg: ["#06070F", "#141233"] } },
-  { id: "kwanzaa", headline: "Joyous Kwanzaa", name: "Kwanzaa Candles", note: "Kinara and woven band", seed: 61, draw: drawKwanzaa, palette: { text: "#2B2320", soft: "#5A4B42", accent: "#1F7A3E", bg: ["#FAF0DC"] } },
-  { id: "diwali", headline: "Happy Diwali", name: "Diwali Diyas", note: "Oil lamps and rangoli", seed: 67, draw: drawDiwali, palette: { text: "#FFF3DC", soft: "#F1D9B0", accent: "#F5A623", bg: ["#26104F", "#431B73"] } },
+  { id: "hanukkah", headlines: ["Happy Hanukkah", "Festival of Lights", "Chag Urim Sameach"], name: "Hanukkah Lights", note: "Menorah and stars", seed: 53, draw: drawHanukkah, palette: { text: "#F4F8FF", soft: "#D5E1F7", accent: "#E3BE6E", bg: ["#0F2457", "#1B3A8C"] } },
+  { id: "fireworks", headlines: ["Cheers to a New Year", "Here's to New Beginnings", "Hello, New Year"], name: "New Year Fireworks", note: "Bursts in a midnight sky", seed: 59, draw: drawFireworks, palette: { text: "#FFF6E5", soft: "#E3DCEE", accent: "#F2C879", bg: ["#06070F", "#141233"] } },
+  { id: "kwanzaa", headlines: ["Joyous Kwanzaa", "Heri za Kwanzaa", "Heritage and Community"], name: "Kwanzaa Candles", note: "Kinara and woven band", seed: 61, draw: drawKwanzaa, palette: { text: "#2B2320", soft: "#5A4B42", accent: "#1F7A3E", bg: ["#FAF0DC"] } },
+  { id: "diwali", headlines: ["Happy Diwali", "Festival of Lights", "Shubh Deepavali"], name: "Diwali Diyas", note: "Oil lamps and rangoli", seed: 67, draw: drawDiwali, palette: { text: "#FFF3DC", soft: "#F1D9B0", accent: "#F5A623", bg: ["#26104F", "#431B73"] } },
 ];
 export const TEMPLATE_IDS = TEMPLATES.map((t) => t.id);
 export const getTemplate = (id) => TEMPLATES.find((t) => t.id === id) || TEMPLATES[0];

@@ -57,10 +57,13 @@ for (const id of TYPE_IDS) {
   seg.append(label);
 }
 const chips = $("chips");
-// One extra suggestion that belongs to the chosen design (for example "Happy Diwali"); hidden for designs without one.
-const designChip = Object.assign(document.createElement("button"), { type: "button", className: "chip", hidden: true });
-designChip.addEventListener("click", () => { $("headline").value = designChip.textContent; update({ animate: false }); });
-chips.append(designChip);
+// Up to three extra suggestions that belong to the chosen design (for example "Happy Diwali"); hidden for designs without any.
+const designChips = [0, 1, 2].map(() => {
+  const b = Object.assign(document.createElement("button"), { type: "button", className: "chip", hidden: true });
+  b.addEventListener("click", () => { $("headline").value = b.textContent; update({ animate: false }); });
+  chips.append(b);
+  return b;
+});
 for (const text of HEADLINE_PRESETS) {
   const b = Object.assign(document.createElement("button"), { type: "button", className: "chip", textContent: text });
   b.addEventListener("click", () => { $("headline").value = text; update({ animate: false }); });
@@ -98,8 +101,8 @@ function update({ animate = false } = {}) {
     if (!$("hold-panel").hidden) refreshHold();
   });
   $("msg-count").textContent = `${[...$("message").value].length} of ${LIMITS.message} characters`;
-  const suggested = TEMPLATES.find((t) => t.id === card.template)?.headline;
-  designChip.hidden = !suggested; if (suggested) designChip.textContent = suggested;
+  const suggested = TEMPLATES.find((t) => t.id === card.template)?.headlines || [];
+  designChips.forEach((b, i) => { b.hidden = !suggested[i]; if (suggested[i]) b.textContent = suggested[i]; });
   chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c.textContent === card.headline)));
 }
 document.querySelectorAll('input[name="template"]').forEach((i) => i.addEventListener("change", () => update({ animate: true })));
