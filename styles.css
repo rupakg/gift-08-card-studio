@@ -40,7 +40,6 @@
 .tpl-name { font-weight: 600; font-size: var(--text-sm); padding-inline: var(--space-1); }
 .tpl-note { font-size: var(--text-xs); color: var(--muted); padding-inline: var(--space-1); padding-bottom: var(--space-1); }
 .tpl:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), var(--shadow-2); }
-.tpl:has(input:checked) .tpl-name::after { content: " (chosen)"; font-weight: 400; color: var(--accent); }
 .tpl:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
 .tpl:active { transform: scale(0.98); }
 @media (hover: hover) and (pointer: fine) { .tpl:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); } }

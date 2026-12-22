@@ -50,6 +50,13 @@ function drawStarlight(ctx, W, H, rand) {
   });
   // Low hills with a few snowy-looking highlights, far below the text.
   ctx.fillStyle = "#0C1733"; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, 1250); ctx.quadraticCurveTo(270, 1170, 540, 1245); ctx.quadraticCurveTo(820, 1310, W, 1220); ctx.lineTo(W, H); ctx.fill();
+  // Silhouettes on the hills: a snug cabin with lit windows and a few pines, all below the text area.
+  const pine = (x, h, w) => { ctx.fillStyle = "#0C1733"; for (let k = 0; k < 3; k++) { const top = 1290 - h + k * (h * 0.22), bot = 1290 - h * 0.45 + k * (h * 0.22), half = w * (0.5 + k * 0.25); ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x + half, bot); ctx.lineTo(x - half, bot); ctx.closePath(); ctx.fill(); } ctx.fillRect(x - 4, 1270, 8, 30); };
+  pine(170, 170, 34); pine(250, 120, 26); pine(905, 130, 28); pine(985, 175, 36);
+  ctx.fillStyle = "#0C1733"; ctx.fillRect(690, 1215, 110, 80); ctx.beginPath(); ctx.moveTo(676, 1217); ctx.lineTo(745, 1170); ctx.lineTo(814, 1217); ctx.closePath(); ctx.fill(); ctx.fillRect(775, 1160, 14, 34);
+  ctx.fillStyle = "#F2C879"; ctx.fillRect(710, 1238, 22, 24); ctx.fillRect(758, 1238, 22, 24);
+  const wg = ctx.createRadialGradient(745, 1250, 4, 745, 1250, 90); wg.addColorStop(0, "rgba(242,200,121,0.35)"); wg.addColorStop(1, "rgba(242,200,121,0)"); ctx.fillStyle = wg; ctx.fillRect(650, 1170, 190, 160);
+  sparkle(ctx, 745, 1150, 10, "#F2C879", 0.9);
   inset(ctx, W, H, 36, "#F2C879", 2, 0.7);
 }
 
@@ -93,7 +100,15 @@ function drawLanterns(ctx, W, H, rand) {
   lantern(ctx, 930, 0, 60, 136, 156, "#C2346B", "#FF9AB8");
   // Ground: soft rolling band with a row of warm dots.
   ctx.fillStyle = "#2A0D23"; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, 1230); ctx.quadraticCurveTo(300, 1180, 540, 1235); ctx.quadraticCurveTo(800, 1290, W, 1210); ctx.lineTo(W, H); ctx.fill();
-  for (let i = 0; i < 9; i++) dot(ctx, 90 + i * 112, 1280 + Math.sin(i * 1.3) * 12, 6, "#FFD27A", 0.9);
+  // A row of small lanterns glowing on the ground, below the text area.
+  [[230, 54, 70, "#D9482F", "#FFB36B"], [385, 62, 80, "#E58A2B", "#FFD27A"], [540, 70, 92, "#C2346B", "#FF9AB8"], [695, 62, 80, "#E58A2B", "#FFD27A"], [850, 54, 70, "#D9482F", "#FFB36B"]].forEach(([x, w, h, color, glow]) => {
+    const base = 1296, cy = base - 8 - h / 2;
+    const g = ctx.createRadialGradient(x, cy, 4, x, cy, h * 1.1); g.addColorStop(0, glow); g.addColorStop(1, "rgba(255,180,107,0)");
+    ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, cy, h * 1.1, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.fillStyle = "#E3BE6E"; ctx.fillRect(x - w * 0.24, base - 8, w * 0.48, 8); ctx.fillRect(x - w * 0.24, base - 8 - h - 2, w * 0.48, 8);
+    ctx.fillStyle = color; ctx.beginPath(); ctx.ellipse(x, cy, w / 2, h / 2, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = "rgba(255,240,200,0.55)"; ctx.lineWidth = 2; [-0.5, 0, 0.5].forEach((k) => { ctx.beginPath(); ctx.ellipse(x, cy, (w / 2) * Math.abs(k) + 1, h / 2, 0, 0, TAU); ctx.stroke(); });
+  });
   inset(ctx, W, H, 36, "#E3BE6E", 2, 0.65);
 }
 
