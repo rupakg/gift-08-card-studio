@@ -1,24 +1,24 @@
 <!doctype html>
 <!-- Per-app edits: data-gift (gift number from series-config), data-skin, title/meta below, and the <main> content. -->
-<html lang="en" data-skin="warm" data-gift="1">
+<html lang="en" data-skin="warm" data-gift="8">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>APP NAME</title>
-  <meta name="description" content="REPLACE: one sentence on what this gift does.">
+  <title>Card Studio</title>
+  <meta name="description" content="Make a holiday or thank-you card from four original designs, add your words, then save it as a PNG or print it. Everything stays on your device.">
   <meta name="theme-color" content="#FBF6EE">
 
-  <!-- Open Graph and Twitter. Replace the REPLACE_ME host after the Vercel URL exists.
+  <!-- Open Graph and Twitter.
        Per-app image slot: /og/og.png (1200x630). Never change it after release. -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="APP NAME">
-  <meta property="og:description" content="REPLACE: one sentence on what this gift does.">
-  <meta property="og:image" content="https://REPLACE_ME.vercel.app/og/og.png">
-  <meta property="og:url" content="https://REPLACE_ME.vercel.app/">
+  <meta property="og:title" content="Card Studio">
+  <meta property="og:description" content="Make a holiday or thank-you card from four original designs, add your words, then save it as a PNG or print it. Everything stays on your device.">
+  <meta property="og:image" content="https://gift-08-card-studio.vercel.app/og/og.png">
+  <meta property="og:url" content="https://gift-08-card-studio.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="APP NAME">
-  <meta name="twitter:description" content="REPLACE: one sentence on what this gift does.">
-  <meta name="twitter:image" content="https://REPLACE_ME.vercel.app/og/og.png">
+  <meta name="twitter:title" content="Card Studio">
+  <meta name="twitter:description" content="Make a holiday or thank-you card from four original designs, add your words, then save it as a PNG or print it. Everything stays on your device.">
+  <meta name="twitter:image" content="https://gift-08-card-studio.vercel.app/og/og.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -34,17 +34,77 @@
     <div class="hero-band">
       <div class="container container--narrow">
         <p class="eyebrow" id="gift-eyebrow"></p>
-        <h1 class="fx-fade-rise" id="app-title">APP NAME</h1>
-        <p class="fx-fade-rise" style="--i: 1">REPLACE: what this gift does, in a sentence or two.</p>
+        <h1 class="fx-fade-rise" id="app-title">Card Studio</h1>
+        <p class="fx-fade-rise lede" style="--i: 1">Pick a design, write a few words, and save your card as a picture or print it. It all happens on your device: nothing you type is sent anywhere.</p>
+        <div class="hero-sparkles" id="hero-sparkles" aria-hidden="true"></div>
       </div>
     </div>
-    <div class="container container--narrow">
-      <!-- App content goes here -->
+    <div class="container">
+      <div class="studio">
+        <div class="studio-controls">
+          <section class="step" aria-labelledby="h-design">
+            <p class="step-tag">Step 1</p>
+            <h2 id="h-design" class="section-title">Choose a design</h2>
+            <fieldset class="tpl-grid" id="tpl-grid">
+              <legend class="sr-only">Card design</legend>
+            </fieldset>
+          </section>
 
-      <p class="data-as-of" id="data-as-of" hidden></p>
+          <section class="step" aria-labelledby="h-words">
+            <p class="step-tag">Step 2</p>
+            <h2 id="h-words" class="section-title">Write your words</h2>
+            <div class="bezel"><div class="card form">
+              <div class="field">
+                <label for="headline">Headline</label>
+                <input id="headline" type="text" maxlength="60" autocomplete="off" enterkeyhint="next">
+                <div class="chips" id="chips" role="group" aria-label="Headline ideas"></div>
+              </div>
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" rows="4" maxlength="280" aria-describedby="msg-count"></textarea>
+                <p class="hint" id="msg-count"></p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="to">To (optional)</label>
+                  <input id="to" type="text" maxlength="40" autocomplete="off" enterkeyhint="next">
+                </div>
+                <div class="field">
+                  <label for="from">From (optional)</label>
+                  <input id="from" type="text" maxlength="40" autocomplete="off" enterkeyhint="done">
+                </div>
+              </div>
+              <fieldset class="seg" id="type-seg">
+                <legend>Type style</legend>
+              </fieldset>
+            </div></div>
+          </section>
+        </div>
 
-      <div class="share">
-        <button type="button" class="btn" id="share-btn">Share this gift</button>
+        <section class="preview step" aria-labelledby="h-save">
+          <p class="step-tag">Step 3</p>
+          <h2 id="h-save" class="section-title">Preview and save</h2>
+          <div class="bezel preview-bezel"><div class="card preview-card print-area">
+            <div class="confetti-spot" id="confetti-spot"></div>
+            <canvas id="card-canvas" class="card-canvas" width="1080" height="1350" role="img" aria-label="Your card"></canvas>
+          </div></div>
+          <div class="actions no-print">
+            <button type="button" class="btn" id="download-btn">Download PNG <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span></button>
+            <button type="button" class="btn btn--ghost" id="share-img-btn" hidden>Share or save to Photos</button>
+            <button type="button" class="btn btn--ghost" id="show-img-btn" aria-expanded="false" aria-controls="hold-panel">Show image to press and hold</button>
+            <button type="button" class="btn btn--ghost" id="print-btn">Print card</button>
+          </div>
+          <p class="data-as-of status" id="img-status" role="status" aria-live="polite"></p>
+          <div class="hold-panel no-print" id="hold-panel" hidden tabindex="-1">
+            <p><strong>Press and hold the picture</strong>, then choose Save Image or Add to Photos (on a computer, right-click it and choose Save Image As).</p>
+            <img id="hold-img" alt="Your finished card as a picture. Press and hold to save it." width="540" height="675">
+          </div>
+          <p class="hint no-print preview-note">PNG, 1080 x 1350 pixels (4:5). The words are drawn with fonts already on your device, so the look differs a little between phones and computers. Print fits one A4 or Letter page.</p>
+        </section>
+      </div>
+
+      <div class="share no-print">
+        <button type="button" class="btn btn--ghost" id="share-btn">Share this app</button>
         <p class="data-as-of" id="share-status" role="status" aria-live="polite"></p>
         <input id="share-fallback" type="text" readonly hidden aria-label="Link to copy">
       </div>
