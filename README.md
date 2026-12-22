@@ -40,17 +40,6 @@ node --experimental-websocket scripts/browser-check.mjs [outDir]   # optional: n
 - `render.js` lays out and draws headline, divider, message and signature, shrinking text to fit.
 - `app.js` wires the form, keeps the PNG ready for saving, and handles download, share sheet, press-and-hold and print.
 
-## Real iPhone test (author step, not done by the builder)
-
-Safari on an iPhone, on the deployed URL:
-1. Pick each design, type a headline and message, check the preview matches what you typed.
-2. Tap **Download PNG**: confirm the download prompt, open Files, Downloads, and confirm a 1080 x 1350 picture opens.
-3. Tap **Share or save to Photos**: in the share sheet choose Save Image, confirm it appears in Photos.
-4. Tap **Show image**, press and hold the picture, choose Add to Photos or Save Image, confirm it appears in Photos.
-5. Rotate to landscape and back; confirm no sideways scrolling and that taps are easy.
-6. Optional: Print card, choose a printer or Save as PDF, confirm one page.
-Also try Android Chrome and one desktop browser.
-
 ## Open Graph
 
 `og/og.png` is an original 1200 x 630 image (source `og/og.svg`, rendered with `rsvg-convert -w 1200 -h 630 og/og.svg -o og/og.png`). Its tags point at https://gift-08-card-studio.vercel.app/
